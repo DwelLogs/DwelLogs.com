@@ -562,6 +562,10 @@ const DwelLogs = (function () {
     if (r.dropped || r.unreadableN)
       console.warn('[DwelLogs] ' + r.dropped + ' row(s) dropped, '
         + r.unreadableN + ' value(s) unreadable: ' + r.unreadable.join(', '));
+    /* A history line taken back -- Undo after Done, a line unticked -- is
+       archived, and is not history. Dropped here, once, so no list of what
+       was done has to remember to skip it (14 Dec). */
+    if (r.db && r.db.completion) r.db.completion = r.db.completion.filter(c => c.status !== 'archived');
     return r.db;
   }
 
